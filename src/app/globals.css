@@ -1,8 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Cores Primárias - Eros Hub Brand */
+  --color-coral: #E25352;
+  --color-coral-dark: #C94544;
+  --color-coral-light: #F07A79;
+  --color-purple: #4A2C6A;
+  --color-purple-dark: #3A2254;
+  --color-green: #45A049;
+  --color-green-dark: #3A8A3E;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F5D76E;
+  
+  /* Cores Neutras */
+  --color-dark: #1A1A1B;
+  --color-dark-light: #2D2D2E;
+  --color-gray-100: #F8F9FA;
+  --color-gray-200: #F2F2F2;
+  --color-gray-300: #E5E5E5;
+  --color-gray-500: #9CA3AF;
+  --color-gray-700: #666666;
+  --color-gray-900: #333333;
+  --color-white: #FFFFFF;
+  
+  /* Background */
+  --background: var(--color-gray-100);
+  --foreground: var(--color-gray-900);
 }
 
 @theme inline {
@@ -12,15 +35,78 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Reset dark mode - usamos tema claro */
+body {
+  background: var(--color-gray-100);
+  color: var(--color-gray-900);
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-gray-200);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-500);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-700);
+}
+
+/* Utility classes */
+.gradient-premium {
+  background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-coral) 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold-light) 50%, var(--color-gold) 100%);
+}
+
+.shadow-coral {
+  box-shadow: 0 4px 12px rgba(226, 83, 82, 0.3);
+}
+
+.shadow-card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Animations */
+@keyframes pulse-online {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.animate-pulse-online {
+  animation: pulse-online 2s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
